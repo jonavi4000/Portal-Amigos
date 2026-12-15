@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Estadísticas — Portal Amigos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="layout-panel">
+    <main class="contenido-principal">
+      <div class="barra-superior"><h1 style="margin:0;">Estadísticas</h1><span class="quien"><strong>Administrador</strong></span></div>
+      <p class="subtitulo">Cómo está la red activa: barrios, zonas, edades y género. Los retirados no cuentan.</p>
+      <p class="error oculto" id="errorPagina"></p>
+      <div class="tarjetas-stat" id="esTarjetas"></div>
+      <div class="tarjeta-seccion">
+        <h2>Registros por día (últimos 30 días)</h2>
+        <div id="grDias"></div>
+      </div>
+      <div class="rejilla-graficas">
+        <div class="tarjeta-seccion">
+          <h2>Barrios con más personas</h2>
+          <p class="subtitulo" id="notaBarrios"></p>
+          <div id="grBarrios"></div>
+        </div>
+        <div class="tarjeta-seccion">
+          <h2>Zona urbana y rural</h2>
+          <div id="grZona"></div>
+          <h2 style="margin-top:22px;">Por comuna</h2>
+          <div id="grComunas"></div>
+        </div>
+      </div>
+      <div class="rejilla-graficas">
+        <div class="tarjeta-seccion">
+          <h2>Por rango de edad</h2>
+          <div id="grEdad"></div>
+        </div>
+        <div class="tarjeta-seccion">
+          <h2>Por género</h2>
+          <p class="subtitulo" id="notaGenero"></p>
+          <div id="grGenero"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+<script src="/js/pagina-comun.js"></script>
+<script src="/js/datos-red.js"></script>
+<script src="/js/graficas.js"></script>
+<script src="/js/pagina-estadisticas.js"></script>
+</body>
+</html>

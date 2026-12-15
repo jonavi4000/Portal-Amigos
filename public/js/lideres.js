@@ -4,10 +4,13 @@
 
 // ---------- Logica (sin pantalla) ----------
 function calcularLideres(arbol) {
+  // Solo cuenta la red ACTIVA: los retirados no cuentan. "Invitados directos" no incluye a los
+  // heredados (los que pasaron al lider por el retiro de otro), porque no los registro el.
+  const activo = (n) => n.estado !== "retirado";
   function contarEquipo(nodo) {
     let total = 0;
     let ultima = "";
-    (nodo.hijos || []).forEach((h) => {
+    (nodo.hijos || []).filter(activo).forEach((h) => {
       total += 1;
       if ((h.creado_en || "") > ultima) ultima = h.creado_en || "";
       const r = contarEquipo(h);
@@ -19,17 +22,18 @@ function calcularLideres(arbol) {
   const lista = [];
   (function recorrer(nodos) {
     nodos.forEach((n) => {
+      if (!activo(n)) return;
       if (n.rol === "lider") {
         const r = contarEquipo(n);
-        const hijos = n.hijos || [];
+        const propios = (n.hijos || []).filter((h) => activo(h) && !h.heredada);
         lista.push({
           nombre: n.nombre,
           codigo: n.codigo || "",
           telefono: n.telefono || "",
           cedula: n.cedula || "",
           lugar: (n.tipo_zona === "urbana" ? n.barrio : n.vereda) || "",
-          directos: hijos.length,
-          directosLideres: hijos.filter((h) => h.rol === "lider").length,
+          directos: propios.length,
+          directosLideres: propios.filter((h) => h.rol === "lider").length,
           equipo: r.total,
           ultima: r.ultima,
         });

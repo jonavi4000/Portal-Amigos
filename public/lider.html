@@ -11,22 +11,55 @@
 </head>
 <body>
 
-  <a href="/index.html" class="marca" id="marcaLogin" style="text-decoration:none;">
-    <span class="logo-mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-    <span class="nombre">Portal Amigos</span>
-  </a>
+  <div class="login-lider" id="vistaLogin">
+    <header class="login-barra" id="marcaLogin">
+      <a href="/index.html" class="marca" style="text-decoration:none; padding:0;">
+        <span class="logo-mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="nombre">Portal Amigos</span>
+      </a>
+      <span class="chip-privado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Acceso privado</span>
+    </header>
 
-  <div class="contenedor" id="vistaLogin">
-    <h1>Entrar como líder</h1>
-    <p class="subtitulo">Ingresa tu cédula y tu PIN.</p>
-    <form id="formLogin">
-      <label for="cedulaLogin">Cédula</label>
-      <input type="text" id="cedulaLogin" inputmode="numeric" maxlength="12" placeholder="Ej: 1075123456" required />
-      <label for="pin">PIN</label>
-      <input type="password" id="pin" inputmode="numeric" maxlength="4" required />
-      <button type="submit" class="ancho-total">Entrar</button>
-      <p class="error oculto" id="errorLogin"></p>
-    </form>
+    <div class="login-tarjeta">
+      <section class="login-izq">
+        <span class="login-icono-grande"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span>
+        <h2>Las grandes conexiones comienzan <span class="subrayado">contigo.</span></h2>
+        <p>Gestiona tu equipo, fortalece tu red y sigue creciendo con Portal Amigos.</p>
+        <ul class="login-beneficios">
+          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Gestiona tu comunidad</li>
+          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Consulta tu crecimiento</li>
+          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></span> Amplía tu red de amigos</li>
+        </ul>
+      </section>
+
+      <section class="login-der">
+        <div class="login-foto" id="cajaFoto">
+          <img id="fotoCandidato" src="/img/candidato.jpg" alt="Foto del candidato" />
+        </div>
+        <h1>¡Bienvenido, líder!</h1>
+        <p class="subtitulo">Conectando personas, construyendo equipo.</p>
+        <form id="formLogin">
+          <label for="cedulaLogin">Número de cédula</label>
+          <div class="campo-icono">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 17c.6-1.8 2-2.7 3.5-2.7s2.9.9 3.5 2.7"/><line x1="14.5" y1="9" x2="18" y2="9"/><line x1="14.5" y1="12.5" x2="18" y2="12.5"/></svg>
+            <input type="text" id="cedulaLogin" inputmode="numeric" maxlength="12" placeholder="Ingresa tu cédula" autocomplete="username" required />
+          </div>
+          <label for="pin">PIN de seguridad</label>
+          <div class="campo-icono">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="pin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="current-password" required />
+            <button type="button" class="ojo" id="verPin" aria-label="Mostrar u ocultar el PIN"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <button type="submit" class="ancho-total">Ingresar a mi panel <span aria-hidden="true">→</span></button>
+          <p class="error oculto" id="errorLogin"></p>
+        </form>
+        <p class="login-ayuda">¿Olvidaste tu PIN? Contacta al administrador.</p>
+      </section>
+    </div>
+
+    <footer class="login-pie">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Acceso seguro y confidencial <span class="sep">|</span> © <span id="anioLogin">2026</span> Portal Amigos
+    </footer>
   </div>
 
   <div class="oculto" id="vistaPanel">
@@ -109,6 +142,14 @@
                 <option value="56-65">56 a 65 años</option>
                 <option value="66 o más">66 años o más</option>
               </select>
+              <label for="genero">Género <small>(opcional)</small></label>
+              <select id="genero">
+                <option value="">Prefiero no decirlo / sin dato</option>
+                <option value="hombre">Hombre</option>
+                <option value="mujer">Mujer</option>
+                <option value="no_binario">No binario</option>
+                <option value="otra">Otra identidad de género</option>
+              </select>
               <label>Zona</label>
               <div class="fila-radio">
                 <label><input type="radio" name="tipo_zona" value="urbana" checked /> Urbana</label>
@@ -151,6 +192,8 @@
   </div>
 
 <script src="/js/ubicacion.js"></script>
+<script src="/js/modal.js"></script>
+<script src="/js/avatares.js"></script>
 <script src="/js/lider.js"></script>
 </body>
 </html>

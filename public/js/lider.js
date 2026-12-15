@@ -76,21 +76,28 @@ function renderArbol(nodos, contenedorUl, esRaiz) {
     const etiquetaCodigo = nodo.codigo
       ? `<span class="nodo-codigo">${esc(nodo.codigo)}</span>`
       : `<span class="nodo-codigo persona-tag">persona</span>`;
+    const miCodigo = document.getElementById("miCodigo").textContent;
+    // Solo puede retirar a las personas simples que el mismo registro (no a lideres ni a heredadas)
+    const puedeRetirar = !esRaiz && nodo.rol === "persona" && !nodo.heredada && nodo.referido_por === miCodigo;
+    const etiquetaHeredado = nodo.heredada ? '<span class="etiqueta-estado heredado" title="Llegó a tu equipo por un cambio de líder">Heredado</span>' : "";
     li.innerHTML = `
       <div class="nodo-tarjeta">
-        <div class="avatar ${nodo.rol === "persona" ? "persona" : ""}">${esc(iniciales(nodo.nombre))}</div>
+        <span class="avatar-mini">${avatarSVG(nodo.genero, { rol: nodo.rol, retirado: nodo.estado === "retirado", tam: 40 })}</span>
         <div class="nodo-info">
           <div class="nodo-cabecera">
-            <span class="nodo-nombre">${esc(nodo.nombre)}${esRaiz ? " (tú)" : ""}</span>
+            <span class="nodo-nombre">${esc(nodo.nombre)}${esRaiz ? " (tú)" : ""}${etiquetaHeredado}</span>
             ${etiquetaCodigo}
           </div>
           <div class="nodo-detalle">
             Tel. ${esc(nodo.telefono)} · C.C. ${esc(nodo.cedula)} · ${esc(nodo.rango_edad)} ·
             <span class="badge-zona">${esc(zona)}</span>
           </div>
+          ${puedeRetirar ? '<div class="nodo-acciones"><button type="button" class="secundario chico" data-retirar="1">Retirar</button></div>' : ""}
         </div>
       </div>
     `;
+    const botonRetirar = li.querySelector("[data-retirar]");
+    if (botonRetirar) botonRetirar.addEventListener("click", () => pedirRetiro(nodo));
     if (nodo.hijos && nodo.hijos.length) {
       const subUl = document.createElement("ul");
       subUl.className = "arbol-tarjetas";
@@ -98,6 +105,31 @@ function renderArbol(nodos, contenedorUl, esRaiz) {
       renderArbol(nodo.hijos, subUl, false);
     }
     contenedorUl.appendChild(li);
+  });
+}
+
+// ---------- Retirar a una persona que yo registre (de una en una; los lideres los retira el admin) ----------
+function pedirRetiro(nodo) {
+  abrirModal({
+    titulo: `Retirar a ${nodo.nombre}`,
+    mensaje:
+      "La persona sale de tu equipo y deja de contar. Su registro queda guardado en el historial. " +
+      "Solo el administrador puede reactivarla.",
+    campos: [{ id: "motivo", etiqueta: "Motivo del retiro", tipo: "textarea", placeholder: "Ej: pidió salirse de la red" }],
+    textoConfirmar: "Retirar",
+    peligro: true,
+    onConfirmar: async ({ motivo }) => {
+      if ((motivo || "").trim().length < 5) return "Escribe el motivo del retiro (mínimo 5 letras).";
+      const resp = await fetch("/api/lider/retirar-persona", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: nodo.id, motivo }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) return data.error || "No se pudo retirar.";
+      await refrescarEquipo();
+      return null;
+    },
   });
 }
 
@@ -196,6 +228,7 @@ document.getElementById("formNuevoLider").addEventListener("submit", async (e) =
     telefono: document.getElementById("telefono").value,
     cedula: document.getElementById("cedula").value,
     rango_edad: document.getElementById("rango_edad").value,
+    genero: document.getElementById("genero").value,
     tipo_zona,
     comuna: tipo_zona === "urbana" ? document.getElementById("comuna").value : null,
     barrio: tipo_zona === "urbana" ? document.getElementById("barrio").value : null,
@@ -240,3 +273,29 @@ document.querySelectorAll(".navlink[data-ir]").forEach((boton) => {
 document.getElementById("cedulaLogin").addEventListener("input", (e) => {
   e.target.value = e.target.value.replace(/\D/g, "");
 });
+
+// ---------- Pantalla de entrada: ojito del PIN, foto del candidato y año ----------
+document.getElementById("verPin").addEventListener("click", () => {
+  const pin = document.getElementById("pin");
+  pin.type = pin.type === "password" ? "text" : "password";
+});
+document.getElementById("anioLogin").textContent = new Date().getFullYear();
+
+// La foto se carga desde /img/candidato.jpg (o .png). Si no existe, se muestra una silueta.
+(function () {
+  const foto = document.getElementById("fotoCandidato");
+  if (!foto) return;
+  const alternativas = ["/img/candidato.png"];
+  function siguiente() {
+    const sig = alternativas.shift();
+    if (sig) {
+      foto.src = sig;
+      return;
+    }
+    const caja = document.getElementById("cajaFoto");
+    caja.innerHTML = avatarSVG("", { rol: "lider", tam: 100 });
+    caja.classList.add("sin-foto");
+  }
+  foto.addEventListener("error", siguiente);
+  if (foto.complete && foto.naturalWidth === 0) siguiente(); // ya fallo antes de que este codigo corriera
+})();

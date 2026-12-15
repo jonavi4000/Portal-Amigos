@@ -71,6 +71,7 @@ document.getElementById("formRegistro").addEventListener("submit", async (e) => 
     telefono: document.getElementById("telefono").value,
     cedula: document.getElementById("cedula").value,
     rango_edad: document.getElementById("rango_edad").value,
+    genero: document.getElementById("genero").value,
     tipo_zona,
     comuna: tipo_zona === "urbana" ? document.getElementById("comuna").value : null,
     barrio: tipo_zona === "urbana" ? document.getElementById("barrio").value : null,

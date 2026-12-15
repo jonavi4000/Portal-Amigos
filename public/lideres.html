@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Líderes — Portal Amigos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="layout-panel">
+    <main class="contenido-principal">
+      <div class="barra-superior"><h1 style="margin:0;">Líderes</h1><span class="quien"><strong>Administrador</strong></span></div>
+      <p class="subtitulo">Cómo van los líderes de la red activa. Los retirados no cuentan.</p>
+      <p class="error oculto" id="errorPagina"></p>
+      <div class="tarjetas-stat" id="lrTarjetas"></div>
+      <div class="rejilla-graficas">
+        <div class="tarjeta-seccion">
+          <h2>Líderes con más personas en su equipo</h2>
+          <p class="subtitulo">Barra clara: todo su equipo. Barra roja: las que registró él directamente.</p>
+          <div id="grTop"></div>
+        </div>
+        <div class="tarjeta-seccion">
+          <h2>Líderes activos y sin registros</h2>
+          <div id="grDona"></div>
+        </div>
+      </div>
+      <div class="tarjeta-seccion">
+        <h2>Registros por día (últimos 30 días)</h2>
+        <div id="grDias"></div>
+      </div>
+      <div class="tarjeta-seccion">
+        <h2>Todos los líderes</h2>
+        <div class="controles-lideres">
+          <div>
+            <label for="lrEstado">Mostrar</label>
+            <select id="lrEstado">
+              <option value="">Todos los líderes</option>
+              <option value="sin">Solo los que no han registrado a nadie</option>
+              <option value="con">Solo los que ya registraron</option>
+            </select>
+          </div>
+          <div>
+            <label for="lrBuscar">Buscar líder</label>
+            <input type="text" id="lrBuscar" placeholder="Nombre, cédula o código…" />
+          </div>
+          <button type="button" id="lrExportar" class="secundario">Descargar esta lista</button>
+        </div>
+        <p class="subtitulo" id="lrConteo"></p>
+        <p class="subtitulo">Toca un líder para ver a quiénes registró y cómo van sus registros.</p>
+        <div class="tabla-scroll">
+          <table class="tabla-lideres">
+            <thead><tr>
+              <th>Líder</th><th>Código</th><th>Teléfono</th><th>Barrio / sector</th>
+              <th>Invitados directos</th><th>Equipo total</th><th>Último registro</th><th>Estado</th><th>Contacto</th>
+            </tr></thead>
+            <tbody id="lrCuerpo"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+<script src="/js/pagina-comun.js"></script>
+<script src="/js/datos-red.js"></script>
+<script src="/js/avatares.js"></script>
+<script src="/js/graficas.js"></script>
+<script src="/js/pagina-lideres.js"></script>
+</body>
+</html>

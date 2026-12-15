@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Árbol completo — Portal Amigos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="layout-panel">
+    <main class="contenido-principal">
+      <div class="barra-superior"><h1 style="margin:0;">Árbol completo</h1><span class="quien"><strong>Administrador</strong></span></div>
+      <p class="subtitulo">Toca el botón de abajo de cada tarjeta para abrir o cerrar su equipo. Arrastra para moverte y usa + y − para el zoom.</p>
+      <p class="error oculto" id="errorPagina"></p>
+      <div class="arbol-barra">
+        <div class="buscador-wrap" style="flex:1; min-width:220px; position:relative;">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="arBuscar" placeholder="Buscar persona (nombre, cédula o código)…" autocomplete="off" />
+          <ul class="resultados-flotantes oculto" id="arResultados"></ul>
+        </div>
+        <button type="button" class="secundario chico" id="arExpandir">Abrir todo</button>
+        <button type="button" class="secundario chico" id="arContraer">Cerrar ramas</button>
+        <button type="button" class="secundario chico" id="arCentrar">Centrar</button>
+        <label class="check-mapa"><input type="checkbox" id="arRetirados" /> Mostrar retirados</label>
+      </div>
+      <div class="leyenda-arbol">
+        <span><i class="aro rojo"></i> Líder</span><span><i class="aro verde"></i> Persona simple</span><span><i class="aro gris"></i> Retirado</span>
+      </div>
+      <div class="lienzo-arbol" id="lienzo">
+        <div class="zoom-botones">
+          <button type="button" id="arMas" aria-label="Acercar">+</button>
+          <button type="button" id="arMenos" aria-label="Alejar">−</button>
+        </div>
+        <div class="escena-arbol" id="escena"></div>
+      </div>
+      <div class="tarjeta-seccion oculto" id="arDetalle" style="margin-top:14px;"></div>
+    </main>
+  </div>
+<script src="/js/pagina-comun.js"></script>
+<script src="/js/datos-red.js"></script>
+<script src="/js/avatares.js"></script>
+<script src="/js/pagina-arbol.js"></script>
+</body>
+</html>
